@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Mark's New Church - Al-Balyana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('church.jpg') center/cover fixed;
+            min-height: 100vh;
+            transition: font-family 0.3s ease;
+        }
+
+        /* Passion of Christ Animation Keyframes */
+        @keyframes crucifixGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(184, 134, 11, 0.3), inset 0 0 10px rgba(255, 215, 0, 0.1);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(184, 134, 11, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.2);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes holyLight {
+            0%, 100% { 
+                background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #B8860B 100%);
+            }
+            33% { 
+                background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #FFD700 100%);
+            }
+            66% { 
+                background: linear-gradient(135deg, #CD853F 0%, #DEB887 50%, #F4A460 100%);
+            }
+        }
+
+        @keyframes sacredPulse {
+            0%, 100% { 
+                opacity: 0.8;
+                transform: translateY(0px);
+            }
+            25% { 
+                opacity: 1;
+                transform: translateY(-3px);
+            }
+            50% { 
+                opacity: 0.9;
+                transform: translateY(-6px);
+            }
+            75% { 
+                opacity: 1;
+                transform: translateY(-3px);
+            }
+        }
+
+        @keyframes crossBeam {
+            0% { 
+                background-position: -100% 0;
+            }
+            100% { 
+                background-position: 200% 0;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(27, 38, 59, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar.scrolled {
+            background: rgba(27, 38, 59, 0.98);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.4);
+            transition: all 0.3s ease;
+            animation: crucifixGlow 3s ease-in-out infinite;
+        }
+
+        .logo:hover .logo-icon {
+            animation: holyLight 2s ease-in-out infinite, crucifixGlow 3s ease-in-out infinite;
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #8B4513, #B8860B);
+            border-radius: 30px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-menu a:hover::before {
+            opacity: 1;
+            animation: crucifixGlow 2s ease-in-out infinite;
+        }
+
+        .nav-menu a:hover {
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Language Toggle Button */
+        .lang-toggle {
+            background: linear-gradient(135deg, #8B4513, #B8860B);
+            color: #ecf0f1;
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            animation: crucifixGlow 5s ease-in-out infinite;
+        }
+
+        .lang-toggle:hover {
+            background: linear-gradient(135deg, #A0522D, #DAA520);
+            border-color: rgba(218, 165, 32, 0.6);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+            animation: holyLight 2s ease-in-out infinite;
+        }
+
+        .lang-icon {
+            font-size: 1.1rem;
+            animation: sacredPulse 4s ease-in-out infinite;
+        }
+
+        .lang-text {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 90px;
+            width: 100%;
+            z-index: 999;
+            background: rgba(27, 38, 59, 0.98);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-steps {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            color: #bdc3c7;
+            position: relative;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 20px;
+        }
+
+        .progress-step.active {
+            color: #DAA520;
+            background: linear-gradient(135deg, rgba(184, 134, 11, 0.2), rgba(218, 165, 32, 0.1));
+            transform: scale(1.1);
+            animation: crucifixGlow 4s ease-in-out infinite;
+        }
+
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #34495e, transparent);
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+
+        .progress-step:last-child::after {
+            display: none;
+        }
+
+        .progress-step.active::after {
+            background: linear-gradient(90deg, transparent, #B8860B, transparent);
+            box-shadow: 0 0 10px rgba(184, 134, 11, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 150px;
+            min-height: calc(100vh - 150px);
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            color: #ecf0f1;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(184, 134, 11, 0.15), transparent);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            animation: heroTitle 2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(45deg, #ecf0f1, #DAA520, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            animation: heroText 2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+            line-height: 1.8;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #8B4513 0%, #B8860B 50%, #DAA520 100%);
+            color: #fff;
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            animation: actionButtons 2s cubic-bezier(0.4, 0, 0.2, 1) 1s both;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            transition: all 0.8s ease;
+        }
+
+        .action-btn::after {
+            content: '✚';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: rgba(255, 215, 0, 0.3);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn:hover::after {
+            opacity: 1;
+            animation: crossBeam 2s ease-in-out infinite;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(139, 69, 19, 0.5), 0 0 30px rgba(218, 165, 32, 0.4);
+            background: linear-gradient(135deg, #A0522D 0%, #DAA520 50%, #FFD700 100%);
+            animation: sacredPulse 2s ease-in-out infinite;
+        }
+
+        .btn-icon {
+            font-size: 1.3rem;
+            animation: sacredPulse 3s ease-in-out infinite;
+        }
+
+        .action-btn:hover .btn-icon {
+            animation: holyLight 1.5s ease-in-out infinite, sacredPulse 3s ease-in-out infinite;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, rgba(236, 240, 241, 0.98), rgba(255, 255, 255, 0.95));
+            color: #2c3e50;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            border-radius: 3px;
+            animation: crucifixGlow 4s ease-in-out infinite;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(184, 134, 11, 0.1);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            animation: crucifixGlow 5s ease-in-out infinite;
+        }
+
+        .profile-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2), 0 0 30px rgba(184, 134, 11, 0.2);
+        }
+
+        .profile-image {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+            transition: all 0.3s ease;
+            animation: crucifixGlow 6s ease-in-out infinite;
+        }
+
+        .profile-card:hover .profile-image {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.5);
+            animation: holyLight 3s ease-in-out infinite, crucifixGlow 6s ease-in-out infinite;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: linear-gradient(135deg, rgba(27, 38, 59, 0.95), rgba(44, 62, 80, 0.9));
+            color: #ecf0f1;
+            backdrop-filter: blur(10px);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.15), rgba(184, 134, 11, 0.1));
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            border: 2px solid rgba(184, 134, 11, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.2), transparent);
+            transition: all 0.8s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.25), rgba(184, 134, 11, 0.2));
+            transform: translateY(-10px);
+            border-color: rgba(218, 165, 32, 0.6);
+            box-shadow: 0 20px 50px rgba(139, 69, 19, 0.4), 0 0 30px rgba(218, 165, 32, 0.3);
+            animation: crucifixGlow 3s ease-in-out infinite;
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #fff;
+            margin: 0 auto 2rem;
+            transition: all 0.3s ease;
+            animation: crucifixGlow 5s ease-in-out infinite;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.5);
+            animation: holyLight 2s ease-in-out infinite, crucifixGlow 5s ease-in-out infinite;
+        }
+
+        /* Servants Section */
+        .servants-section {
+            background: linear-gradient(135deg, rgba(236, 240, 241, 0.98), rgba(255, 255, 255, 0.95));
+            color: #2c3e50;
+            backdrop-filter: blur(10px);
+        }
+
+        .servants-info {
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(184, 134, 11, 0.2);
+        }
+
+        .servants-info h3 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .servants-info ul {
+            margin-left: 2rem;
+            line-height: 2.2;
+        }
+
+        .servants-info li {
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .servants-info li:hover {
+            background: rgba(184, 134, 11, 0.1);
+            transform: translateX(10px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: modalFadeIn 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            background: #fff;
+            padding: 0;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(184, 134, 11, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520);
+            color: #fff;
+            padding: 2rem;
+            position: relative;
+            animation: crucifixGlow 4s ease-in-out infinite;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1b263b, #2c3e50);
+            color: #ecf0f1;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 3px solid rgba(184, 134, 11, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #DAA520;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            animation: sacredPulse 4s ease-in-out infinite;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section p:hover {
+            color: #DAA520;
+            transform: translateX(5px);
+        }
+
+        /* Animations */
+        @keyframes heroTitle {
+            0% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes heroText {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes actionButtons {
+            0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.7) rotateY(45deg);
+            }
+            to { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* RTL Support for Arabic */
+        [dir="rtl"] .nav-container {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .logo {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .nav-menu {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .quick-actions {
+            direction: rtl;
+        }
+
+        [dir="rtl"] .action-btn {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .lang-toggle {
+            flex-direction: row-reverse;
+        }
+
+        [dir="rtl"] .profiles-grid,
+        [dir="rtl"] .services-grid {
+            direction: rtl;
+        }
+
+        [dir="rtl"] .servants-info {
+            text-align: right;
+        }
+
+        [dir="rtl"] .servants-info ul {
+            margin-right: 2rem;
+            margin-left: 0;
+        }
+
+        [dir="rtl"] .servants-info li:hover {
+            transform: translateX(-10px);
+        }
+
+        [dir="rtl"] .footer-section p:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .quick-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .action-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1rem;
+            }
+
+            .progress-steps {
+                font-size: 0.9rem;
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .profiles-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(27, 38, 59, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #8B4513, #B8860B);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #B8860B, #DAA520);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon floating">✠</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 1.3rem;">St. Mark's Church</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Al-Balyana</div>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#servants">Servants</a></li>
+                <li>
+                    <button class="lang-toggle" onclick="toggleLanguage()" id="langToggle">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-text">العربية</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="home">Home</div>
+            <div class="progress-step" data-step="about">About</div>
+            <div class="progress-step" data-step="services">Services</div>
+            <div class="progress-step" data-step="servants">Servants</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section hero">
+            <div class="container">
+                <h1>Welcome to St. Mark's New Church</h1>
+                <p>A beacon of faith and hope in Al-Balyana, where our community gathers in worship, fellowship, and service to God. Experience the warmth of Christian brotherhood and the peace that comes from walking with Christ.</p>
+                
+                <div class="quick-actions">
+    <a href="/request-confession" class="action-btn">
+        <span class="btn-icon">🙏</span> Request Confession
+    </a>
+    <a href="/request-house-visit" class="action-btn">
+        <span class="btn-icon">🏠</span> Request House Visit
+    </a>
+    <a href="/spiritual-guidance" class="action-btn">
+        <span class="btn-icon">✨</span> Spiritual Guidance
+    </a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc9zQgMvbs18kherNqWHhcesB5UZVXWeXNdyYmXI8gocLF7ZQ/viewform?fbzx=5500703576292619179" class="action-btn">
+        <span class="btn-icon">⛪</span> Become a Servant
+    </a>
+</div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">Meet Our Spiritual Leaders</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 3rem; color: #34495e; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Our dedicated clergy brings decades of service, wisdom, and pastoral care to guide our congregation in their spiritual journey.
+                </p>
+                
+                <div class="profiles-grid">
+                    <div class="profile-card">
+                        <div class="profile-image">HG</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 1.5rem;">His Grace Bishop Maximos</h3>
+                        <p style="margin-bottom: 1.5rem; color: #34495e; line-height: 1.8;">
+                            Our beloved Bishop who has served the Coptic Orthodox Church with unwavering dedication for over 25 years. His Grace leads our diocese with profound wisdom, compassionate heart, and steadfast faith in Christ.
+                        </p>
+                        <div style="background: rgba(184, 134, 11, 0.1); padding: 1rem; border-radius: 15px;">
+                            <p style="color: #2c3e50;"><strong>Service Highlights:</strong> Established 15 new churches, ordained over 200 priests, initiated numerous charitable programs, and fostered interfaith dialogue across the region.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <div class="profile-image">FM</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 1.5rem;">Father Mina Farid</h3>
+                        <p style="margin-bottom: 1.5rem; color: #34495e; line-height: 1.8;">
+                            Senior priest with a deep passion for pastoral care and youth ministry. Father Mina has devoted his life to serving the faithful of Al-Balyana with love, patience, and spiritual guidance rooted in Orthodox tradition.
+                        </p>
+                        <div style="background: rgba(184, 134, 11, 0.1); padding: 1rem; border-radius: 15px;">
+                            <p style="color: #2c3e50;"><strong>Service Highlights:</strong> Youth program coordinator, marriage counselor, spiritual director for over 500 families, and leader of community outreach programs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <div class="profile-image">FA</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem; font-size: 1.5rem;">Father Antonios Mikhail</h3>
+                        <p style="margin-bottom: 1.5rem; color: #34495e; line-height: 1.8;">
+                            Assistant priest specializing in liturgical music and biblical studies. Father Antonios enriches our worship experience through his deep theological knowledge and beautiful musical leadership in our sacred liturgies.
+                        </p>
+                        <div style="background: rgba(184, 134, 11, 0.1); padding: 1rem; border-radius: 15px;">
+                            <p style="color: #2c3e50;"><strong>Service Highlights:</strong> Liturgical choir director, Bible study leader, coordinator of religious education, and mentor for theological students.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <h2 class="section-title" style="color: #ecf0f1;">Our Sacred Services</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    We offer various spiritual services to nurture your faith and support your journey with Christ. Each service is provided with love, care, and dedication to your spiritual well-being.
+                </p>
+                
+                <div class="services-grid">
+                    <div class="service-card" onclick="openModal('confession')">
+                        <div class="service-icon">🙏</div>
+                        <h3 style="color: #ecf0f1; margin-bottom: 1.5rem; font-size: 1.4rem;">Confession & Spiritual Counseling</h3>
+                        <p style="line-height: 1.8; margin-bottom: 2rem;">Schedule a private confession session with one of our priests for spiritual guidance, forgiveness, and peace of mind through God's grace.</p>
+                        <div style="color: #DAA520; font-weight: bold; font-size: 1.1rem;">Click to Request →</div>
+                    </div>
+                    
+                    <div class="service-card" onclick="openModal('houseVisit')">
+                        <div class="service-icon">🏠</div>
+                        <h3 style="color: #ecf0f1; margin-bottom: 1.5rem; font-size: 1.4rem;">House Visits & Pastoral Care</h3>
+                        <p style="line-height: 1.8; margin-bottom: 2rem;">Request a home visit for house blessings, communion for the sick, prayer for healing, or pastoral support during life's challenges and celebrations.</p>
+                        <div style="color: #DAA520; font-weight: bold; font-size: 1.1rem;">Click to Request →</div>
+                    </div>
+                    
+                    <div class="service-card" onclick="openModal('guidance')">
+                        <div class="service-icon">✨</div>
+                        <h3 style="color: #ecf0f1; margin-bottom: 1.5rem; font-size: 1.4rem;">Spiritual Guidance & Prayer</h3>
+                        <p style="line-height: 1.8; margin-bottom: 2rem;">Seek spiritual direction, request special prayers for important decisions, or schedule consultations for life guidance rooted in Christian wisdom.</p>
+                        <div style="color: #DAA520; font-weight: bold; font-size: 1.1rem;">Click to Request →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servants Section -->
+        <section id="servants" class="section servants-section">
+            <div class="container">
+                <h2 class="section-title">Church Ministry & Service</h2>
+                
+                <div class="servants-info">
+                    <h3>🕊️ Current Ministry Opportunities:</h3>
+                    <ul>
+                        <li><strong>🎵 Deacons & Altar Servers:</strong> Assist in liturgical services, altar preparation, and sacred ceremonies</li>
+                        <li><strong>📚 Sunday School Teachers:</strong> Guide children and youth in Christian education, Bible stories, and moral values</li>
+                        <li><strong>🌟 Youth Ministry Leaders:</strong> Mentor teenagers, organize spiritual activities, and foster Christian fellowship</li>
+                        <li><strong>🎶 Choir & Music Ministry:</strong> Lead congregational singing, hymns, and enhance liturgical worship</li>
+                        <li><strong>🤝 Welcome Team & Ushers:</strong> Greet visitors, assist during services, and create a welcoming atmosphere</li>
+                        <li><strong>❤️ Social Service Ministry:</strong> Organize charitable activities, community outreach, and care for the needy</li>
+                        <li><strong>🙏 Prayer Ministry Team:</strong> Lead prayer groups, intercessory prayer, and spiritual support for congregation</li>
+                    </ul>
+                </div>
+                
+                <div style="text-align: center;">
+                    <h3 style="color: #2c3e50; margin-bottom: 2rem; font-size: 1.8rem;">Answer the Call to Serve</h3>
+                    <p style="margin-bottom: 3rem; font-size: 1.2rem; color: #34495e; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+                        "Each of you should use whatever gift you have to serve others, as faithful stewards of God's grace." - 1 Peter 4:10
+                    </p>
+                    <button class="action-btn" onclick="openModal('servant')" style="font-size: 1.1rem; padding: 1.5rem 3rem;">
+                        <span class="btn-icon">⛪</span> Join Our Ministry Team
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 id="modalTitle">Service Request</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Google Forms will be embedded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h3>📍 Contact Information</h3>
+                    <p>St. Mark's New Church</p>
+                    <p>Al-Balyana, Sohag Governorate</p>
+                    <p>Arab Republic of Egypt</p>
+                    <p>📞 Phone: +20 XXX XXX XXXX</p>
+                    <p>✉️ Email: info@stmarks-balyana.org</p>
+                </div>
+                <div class="footer-section">
+                    <h3>⏰ Service Schedule</h3>
+                    <p>🌅 Sunday Divine Liturgy: 7:00 AM</p>
+                    <p>🌆 Wednesday Vespers: 6:00 PM</p>
+                    <p>📖 Friday Bible Study: 7:00 PM</p>
+                    <p>👥 Saturday Youth Meeting: 5:00 PM</p>
+                    <p>🙏 Daily Morning Prayer: 6:00 AM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>🌐 Connect With Us</h3>
+                    <p>📘 Facebook: @StMarksBalyana</p>
+                    <p>📸 Instagram: @stmarks_church</p>
+                    <p>📺 YouTube: St. Mark's Church</p>
+                    <p>📱 WhatsApp: +20 XXX XXX XXXX</p>
+                    <p>🌍 Website: www.stmarksbalyana.org</p>
+                </div>
+            </div>
+            <hr style="margin: 3rem 0; border: 1px solid rgba(184, 134, 11, 0.3);">
+            <p style="font-size: 1rem; opacity: 0.8;">&copy; 2025 St. Mark's New Church - Al-Balyana. Built with faith, love, and devotion to serve our community.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                home: "Home",
+                about: "About Us", 
+                services: "Services",
+                servants: "Servants",
+                langButton: "العربية",
+                heroTitle: "Welcome to St. Mark's New Church",
+                heroDescription: "A beacon of faith and hope in Al-Balyana, where our community gathers in worship, fellowship, and service to God. Experience the warmth of Christian brotherhood and the peace that comes from walking with Christ.",
+                requestConfession: "Request Confession",
+                requestHouseVisit: "Request House Visit", 
+                spiritualGuidance: "Spiritual Guidance",
+                becomeServant: "Become a Servant",
+                aboutTitle: "Meet Our Spiritual Leaders",
+                aboutDescription: "Our dedicated clergy brings decades of service, wisdom, and pastoral care to guide our congregation in their spiritual journey.",
+                servicesTitle: "Our Sacred Services",
+                servicesDescription: "We offer various spiritual services to nurture your faith and support your journey with Christ. Each service is provided with love, care, and dedication to your spiritual well-being.",
+                confessionTitle: "Confession & Spiritual Counseling",
+                confessionDesc: "Schedule a private confession session with one of our priests for spiritual guidance, forgiveness, and peace of mind through God's grace.",
+                houseVisitTitle: "House Visits & Pastoral Care",
+                houseVisitDesc: "Request a home visit for house blessings, communion for the sick, prayer for healing, or pastoral support during life's challenges and celebrations.",
+                guidanceTitle: "Spiritual Guidance & Prayer",
+                guidanceDesc: "Seek spiritual direction, request special prayers for important decisions, or schedule consultations for life guidance rooted in Christian wisdom.",
+                servantsTitle: "Church Ministry & Service",
+                callToServe: "Answer the Call to Serve",
+                servantsQuote: '"Each of you should use whatever gift you have to serve others, as faithful stewards of God\'s grace." - 1 Peter 4:10',
+                joinMinistry: "Join Our Ministry Team",
+                clickToRequest: "Click to Request →"
+            },
+            ar: {
+                home: "الرئيسية",
+                about: "عنا",
+                services: "الخدمات", 
+                servants: "الخدام",
+                langButton: "English",
+                heroTitle: "مرحباً بكم في كنيسة مارمرقس الجديدة",
+                heroDescription: "منارة إيمان ورجاء في البلينا، حيث يجتمع مجتمعنا في العبادة والشركة وخدمة الله. اختبر دفء الأخوة المسيحية والسلام الذي يأتي من السير مع المسيح.",
+                requestConfession: "طلب اعتراف",
+                requestHouseVisit: "طلب زيارة منزلية",
+                spiritualGuidance: "إرشاد روحي", 
+                becomeServant: "كن خادماً",
+                aboutTitle: "تعرف على قادتنا الروحيين",
+                aboutDescription: "رجال الكهنوت المكرسون يقدمون عقودًا من الخدمة والحكمة والرعاية الروحية لتوجيه رعيتنا في رحلتها الروحية.",
+                servicesTitle: "خدماتنا المقدسة", 
+                servicesDescription: "نحن نقدم خدمات روحية متنوعة لتغذية إيمانك ودعم رحلتك مع المسيح. كل خدمة مقدمة بمحبة واهتمام وإخلاص لرفاهيتك الروحية.",
+                confessionTitle: "الاعتراف والاستشارة الروحية",
+                confessionDesc: "احجز جلسة اعتراف خاصة مع أحد كهنتنا للحصول على التوجيه الروحي والغفران وراحة البال من خلال نعمة الله.",
+                houseVisitTitle: "الزيارات المنزلية والرعاية الكهنوتية", 
+                houseVisitDesc: "اطلب زيارة منزلية لبركة المنزل، أو التناول للمرضى، أو الصلاة للشفاء، أو الدعم الروحي في تحديات وأفراح الحياة.",
+                guidanceTitle: "الإرشاد الروحي والصلاة",
+                guidanceDesc: "اطلب التوجيه الروحي، أو صلوات خاصة للقرارات المهمة، أو احجز استشارات للإرشاد الحياتي المؤسس على الحكمة المسيحية.",
+                servantsTitle: "خدمة الكنيسة والوزارة",
+                callToServe: "استجب لدعوة الخدمة", 
+                servantsQuote: '"كل واحد منكم ينبغي أن يخدم الآخرين بما أعطاه الله من مواهب، كوكلاء أمناء على نعمة الله المتنوعة." - 1 بطرس 4:10',
+                joinMinistry: "انضم لفريق الخدمة",
+                clickToRequest: "اضغط للطلب ←"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Language toggle function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateContent();
+            updateDirection();
+        }
+
+        // Update content based on current language
+        function updateContent() {
+            const t = translations[currentLang];
+            
+            // Update navigation
+            document.querySelector('a[href="#home"]').textContent = t.home;
+            document.querySelector('a[href="#about"]').textContent = t.about;
+            document.querySelector('a[href="#services"]').textContent = t.services;
+            document.querySelector('a[href="#servants"]').textContent = t.servants;
+            document.getElementById('langToggle').querySelector('.lang-text').textContent = t.langButton;
+            
+            // Update progress steps
+            document.querySelector('[data-step="home"]').textContent = t.home;
+            document.querySelector('[data-step="about"]').textContent = t.about.replace(' Us', '');
+            document.querySelector('[data-step="services"]').textContent = t.services;
+            document.querySelector('[data-step="servants"]').textContent = t.servants;
+            
+            // Update hero section
+            document.querySelector('.hero h1').textContent = t.heroTitle;
+            document.querySelector('.hero p').textContent = t.heroDescription;
+            
+            // Update action buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons[0].innerHTML = `<span class="btn-icon">🙏</span> ${t.requestConfession}`;
+            actionButtons[1].innerHTML = `<span class="btn-icon">🏠</span> ${t.requestHouseVisit}`;
+            actionButtons[2].innerHTML = `<span class="btn-icon">✨</span> ${t.spiritualGuidance}`;
+            actionButtons[3].innerHTML = `<span class="btn-icon">⛪</span> ${t.becomeServant}`;
+            actionButtons[4].innerHTML = `<span class="btn-icon">⛪</span> ${t.joinMinistry}`;
+            
+            // Update section titles
+            document.querySelector('#about .section-title').textContent = t.aboutTitle;
+            document.querySelector('#services .section-title').textContent = t.servicesTitle;
+            document.querySelector('#servants .section-title').textContent = t.servantsTitle;
+            
+            // Update section descriptions
+            document.querySelector('.about-section p').textContent = t.aboutDescription;
+            document.querySelector('.services-section p').textContent = t.servicesDescription;
+            
+            // Update service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards[0].querySelector('h3').textContent = t.confessionTitle;
+            serviceCards[0].querySelector('p').textContent = t.confessionDesc;
+            serviceCards[0].querySelector('div').textContent = t.clickToRequest;
+            
+            serviceCards[1].querySelector('h3').textContent = t.houseVisitTitle;
+            serviceCards[1].querySelector('p').textContent = t.houseVisitDesc;
+            serviceCards[1].querySelector('div').textContent = t.clickToRequest;
+            
+            serviceCards[2].querySelector('h3').textContent = t.guidanceTitle;
+            serviceCards[2].querySelector('p').textContent = t.guidanceDesc;
+            serviceCards[2].querySelector('div').textContent = t.clickToRequest;
+            
+            // Update servants section
+            document.querySelector('#servants h3').textContent = t.callToServe;
+            document.querySelector('#servants p').textContent = t.servantsQuote;
+        }
+
+        // Update text direction and alignment
+        function updateDirection() {
+            const isArabic = currentLang === 'ar';
+            document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            
+            // Update font family for Arabic
+            if (isArabic) {
+                document.body.style.fontFamily = "'Amiri', 'Cairo', 'Noto Sans Arabic', serif";
+            } else {
+                document.body.style.fontFamily = "'Georgia', 'Times New Roman', serif";
+            }
+        }
+
+        // Enhanced Navigation scroll effect with smooth transitions
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Add parallax effect
+            const parallaxElements = document.querySelectorAll('.hero');
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrollTop * speed}px)`;
+            });
+            
+            lastScrollTop = scrollTop;
+            updateProgressBar();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 150;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Enhanced progress bar with smooth animations
+        function updateProgressBar() {
+            const sections = ['home', 'about', 'services', 'servants'];
+            const scrollPosition = window.scrollY + window.innerHeight / 3;
+            
+            sections.forEach((section, index) => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const elementTop = element.offsetTop;
+                    const elementBottom = elementTop + element.offsetHeight;
+                    
+                    if (scrollPosition >= elementTop && scrollPosition <= elementBottom) {
+                        document.querySelectorAll('.progress-step').forEach(step => {
+                            step.classList.remove('active');
+                        });
+                        const activeStep = document.querySelector(`[data-step="${section}"]`);
+                        if (activeStep) {
+                            activeStep.classList.add('active');
+                        }
+                    }
+                }
+            });
+        }
+
+        // Enhanced modal functionality with better animations
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modalBody');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            let title = '';
+            let content = '';
+            
+            switch(type) {
+                case 'confession':
+                    title = '🙏 Confession Appointment Request';
+                    content = `
+                        <div style="text-align: center; padding: 2rem 0;">
+                            <div style="background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520); color: white; padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem;">📋 Ready for Your Google Form</h3>
+                                <p style="opacity: 0.9;">Please provide the Google Form embed link for confession appointments.</p>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #B8860B;">
+                                <h4 style="color: #2c3e50; margin-bottom: 1rem;">Form Will Include:</h4>
+                                <ul style="text-align: left; color: #34495e; line-height: 2;">
+                                    <li>✏️ Full Name & Contact Information</li>
+                                    <li>📧 Email Address for Follow-up</li>
+                                    <li>🎯 Type of Guidance Needed</li>
+                                    <li>📝 Brief Description of Situation</li>
+                                    <li>🤝 Preferred Meeting Method (In-person, Phone, etc.)</li>
+                                    <li>📅 Availability & Preferred Times</li>
+                                    <li>🙏 Specific Prayer Requests</li>
+                                </ul>
+                            </div>
+                            <p style="margin-top: 2rem; color: #7f8c8d; font-style: italic;">
+                                📧 An automatic email will be sent to the priest upon form submission
+                            </p>
+                        </div>`;
+                    break;
+                    
+                case 'servant':
+                    title = '⛪ Church Ministry Application';
+                    content = `
+                        <div style="text-align: center; padding: 2rem 0;">
+                            <div style="background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520); color: white; padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem;">📋 Ready for Your Google Form</h3>
+                                <p style="opacity: 0.9;">Please provide the Google Form embed link for servant applications.</p>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #B8860B;">
+                                <h4 style="color: #2c3e50; margin-bottom: 1rem;">Form Will Include:</h4>
+                                <ul style="text-align: left; color: #34495e; line-height: 2;">
+                                    <li>✏️ Personal Information (Name, Age, Contact)</li>
+                                    <li>⛪ Ministry Areas of Interest</li>
+                                    <li>📚 Previous Church Service Experience</li>
+                                    <li>⏰ Weekly Availability Schedule</li>
+                                    <li>❤️ Motivation for Serving God</li>
+                                    <li>👥 References from Church Members</li>
+                                    <li>🙏 Spiritual Background & Testimony</li>
+                                    <li>🎯 Special Skills & Talents</li>
+                                </ul>
+                            </div>
+                            <p style="margin-top: 2rem; color: #7f8c8d; font-style: italic;">
+                                📧 An automatic email will be sent to the priest upon form submission
+                            </p>
+                        </div>`;
+                    break;
+            }
+            
+            modalTitle.innerHTML = title;
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add entrance animation
+            setTimeout(() => {
+                modal.querySelector('.modal-content').style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.style.transform = 'translate(-50%, -50%) scale(0.7)';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Enhanced intersection observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    // Add staggered animation for grid items
+                    if (entry.target.classList.contains('profile-card') || 
+                        entry.target.classList.contains('service-card')) {
+                        const siblings = entry.target.parentElement.children;
+                        Array.from(siblings).forEach((sibling, index) => {
+                            setTimeout(() => {
+                                sibling.classList.add('animate');
+                            }, index * 200);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.profile-card, .service-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Add initial page load animations
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Progress step click handlers
+        document.querySelectorAll('.progress-step').forEach(step => {
+            step.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-step');
+                const element = document.getElementById(targetSection);
+                if (target) {
+                    const headerOffset = 150;
+                    const elementPosition = element.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add keyboard navigation for accessibility
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize everything
+        window.addEventListener('load', function() {
+            updateProgressBar();
+            
+            // Add subtle entrance animations for action buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach((btn, index) => {
+                btn.style.animationDelay = `${1 + (index * 0.2)}s`;
+            });
+        });
+    </script>
+</body>
+</html> 15px; border-left: 5px solid #B8860B;">
+                                <h4 style="color: #2c3e50; margin-bottom: 1rem;">Form Will Include:</h4>
+                                <ul style="text-align: left; color: #34495e; line-height: 2;">
+                                    <li>✏️ Full Name & Contact Information</li>
+                                    <li>📅 Preferred Date & Time</li>
+                                    <li>👨‍💼 Preferred Priest (Father Mina or Father Antonios)</li>
+                                    <li>🔒 Confidential Special Requests</li>
+                                    <li>📞 Contact Method Preference</li>
+                                </ul>
+                            </div>
+                            <p style="margin-top: 2rem; color: #7f8c8d; font-style: italic;">
+                                📧 An automatic email will be sent to the priest upon form submission
+                            </p>
+                        </div>`;
+                    break;
+                    
+                case 'houseVisit':
+                    title = '🏠 House Visit & Pastoral Care';
+                    content = `
+                        <div style="text-align: center; padding: 2rem 0;">
+                            <div style="background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520); color: white; padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem;">📋 Ready for Your Google Form</h3>
+                                <p style="opacity: 0.9;">Please provide the Google Form embed link for house visit requests.</p>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; border-left: 5px solid #B8860B;">
+                                <h4 style="color: #2c3e50; margin-bottom: 1rem;">Form Will Include:</h4>
+                                <ul style="text-align: left; color: #34495e; line-height: 2;">
+                                    <li>✏️ Family Name & Contact Details</li>
+                                    <li>🏠 Complete Address & Directions</li>
+                                    <li>🎯 Purpose of Visit (Blessing, Communion, Prayer, etc.)</li>
+                                    <li>📅 Preferred Date & Time Options</li>
+                                    <li>👥 Number of Family Members</li>
+                                    <li>🏥 Special Circumstances (illness, celebration, etc.)</li>
+                                </ul>
+                            </div>
+                            <p style="margin-top: 2rem; color: #7f8c8d; font-style: italic;">
+                                📧 An automatic email will be sent to the priest upon form submission
+                            </p>
+                        </div>`;
+                    break;
+                    
+                case 'guidance':
+                    title = '✨ Spiritual Guidance & Prayer Request';
+                    content = `
+                        <div style="text-align: center; padding: 2rem 0;">
+                            <div style="background: linear-gradient(135deg, #8B4513, #B8860B, #DAA520); color: white; padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1rem;">📋 Ready for Your Google Form</h3>
+                                <p style="opacity: 0.9;">Please provide the Google Form embed link for spiritual guidance requests.</p>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 2rem; border-radius:
